@@ -1,6 +1,6 @@
 # 时宜
 
-这是使用 Jekyll 和 GitHub Pages 自动部署的博客。
+这是使用 Jekyll 和 GitHub Pages 自动部署的博客。GitHub Pages 已从 `main` 分支自动构建和发布，不需要额外添加 Actions workflow。
 
 ## 发布文章
 
@@ -22,5 +22,5 @@ date: 2026-12-23 10:00:00 +0800
 ---
 ```
 
-提交并推送到 `main` 分支后，GitHub Actions 会自动构建并部署；也可以在仓库的 Actions 页面手动运行 **Deploy Jekyll site to Pages**。
+提交并推送到 `main` 分支后，GitHub Pages 会自动构建并部署。
 
