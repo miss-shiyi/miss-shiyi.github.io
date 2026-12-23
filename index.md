@@ -15,16 +15,16 @@ title: 首页
       <p class="eyebrow">THE JOURNAL</p>
       <h2 id="latest-posts">最近写下</h2>
     </div>
-    <span class="post-count">{{ site.posts | size }} 篇记录</span>
+    <span class="post-count">共 {{ paginator.total_posts }} 篇 · 第 {{ paginator.page }} / {{ paginator.total_pages }} 页</span>
   </div>
 
   <div class="post-grid">
-    {% for post in site.posts %}
+    {% for post in paginator.posts %}
     <article class="post-card">
       <div class="post-meta">
         <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time>
         {% for category in post.categories %}
-        <span class="category-tag">{{ category }}</span>
+        {% include category-link.html category=category %}
         {% endfor %}
       </div>
       <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
@@ -35,4 +35,22 @@ title: 首页
     <p class="empty-state">第一篇文章正在路上。</p>
     {% endfor %}
   </div>
+
+  {% if paginator.total_pages > 1 %}
+  <nav class="pagination" aria-label="文章分页">
+    {% if paginator.previous_page %}
+    <a class="pagination-link" href="{{ paginator.previous_page_path | relative_url }}">← 上一页</a>
+    {% else %}
+    <span class="pagination-link is-disabled">← 上一页</span>
+    {% endif %}
+
+    <span class="pagination-status">{{ paginator.page }} / {{ paginator.total_pages }}</span>
+
+    {% if paginator.next_page %}
+    <a class="pagination-link" href="{{ paginator.next_page_path | relative_url }}">下一页 →</a>
+    {% else %}
+    <span class="pagination-link is-disabled">下一页 →</span>
+    {% endif %}
+  </nav>
+  {% endif %}
 </section>

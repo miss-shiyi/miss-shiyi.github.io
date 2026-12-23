@@ -1,0 +1,8 @@
+{% assign category_index = 0 %}
+{% assign sorted_categories = site.categories | sort %}
+{% for category_item in sorted_categories %}
+  {% if category_item[0] == include.category %}
+    {% assign category_index = forloop.index %}
+  {% endif %}
+{% endfor %}
+<a class="category-tag" href="{{ '/categories/' | relative_url }}#category-{{ category_index }}">{{ include.category }}</a>
