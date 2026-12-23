@@ -1,6 +1,5 @@
 title: 时宜
 description: 个人博客
-theme: jekyll-theme-minimal
 
 markdown: kramdown
 permalink: /:year/:month/:day/:title/
